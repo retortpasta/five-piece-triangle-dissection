@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=22mm,bottom=22mm,left=24mm,right=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!45!black]{hyperref}
+\definecolor{ink}{HTML}{203645}
+\definecolor{p1}{HTML}{F3BE6D}
+\definecolor{p2}{HTML}{A7D0D1}
+\definecolor{p3}{HTML}{C1B0D5}
+\definecolor{p4}{HTML}{AFCB91}
+\definecolor{p5}{HTML}{E9A399}
+\hypersetup{pdftitle={Two right triangles at dissection distance five},pdfauthor={Yusuke Saito}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\area}{\operatorname{area}}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1em}
+\tikzset{part/.style={draw=ink,line width=.65pt,line join=round},lbl/.style={font=\small,inner sep=1.5pt},num/.style={font=\small\bfseries,inner sep=1pt}}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries Two right triangles at dissection distance five\par}
+  \vspace{7pt}
+  {\large Yusuke Saito\par}
+  \vspace{3pt}
+  3 December 2026
+\end{center}
+\begin{abstract}
+We construct two right triangles of equal area for which the minimum number of pieces in a dissection is five. For the upper bound we cut a rectangle into three strips, rearrange it, and fold its diagonal halves onto one another. For the lower bound we track two nested strips next to the short leg of the source triangle. The smaller strip forces two of the four putative pieces to reach the thick end of the target. Those two pieces then compete for too little area when the larger strip is reassembled.
+\end{abstract}
+
+\section{The two triangles}
+For two polygons of equal area, the \emph{dissection distance} is the smallest number of polygonal pieces that tile the first polygon and, after separate Euclidean isometries, tile the second. The pieces have disjoint interiors in each tiling and can share their boundaries. Reflections are allowed.
+
+In 2020 Nandakumar R. asked which prescribed minimum piece counts can occur between two triangles. In the discussion Gerhard Paseman suggested starting with a rectangle dissection and taking halves~\cite{MO}. We apply this idea to give an explicit five-piece dissection. The main issue is to prove the matching lower bound. Earlier notes give examples with minimum three and four~\cite{three,four}.
+
+\begin{theorem}
+Put $h=1/1000$. The following pair has dissection distance five:
+\[
+ S=\conv\{(0,0),(1,0),(0,h)\},\qquad
+ T=\conv\{(0,0),(3,0),(0,h/3)\}.
+\]
+\end{theorem}
+Each triangle has area $h/2$. Multiplying every coordinate by 3000 gives right triangles with integer leg lengths $(3000,3)$ and $(9000,1)$. The target is three times as wide as the source and one third as high. We use $(x,v)=(x,y/h)$ in the drawings and the dissection table. This rescaling makes the pieces visible. All metric estimates in the lower bound use the physical coordinates $(x,y)$.
+
+\begin{center}
+\begin{tikzpicture}[x=2.95cm,y=3cm]
+\begin{scope}
+ \path[part,fill=p1] (0,0)--(1,0)--(0,1/9)--cycle;
+ \path[part,fill=p2] (1,0)--(2/3,1/3)--(0,1/3)--(0,1/9)--cycle;
+ \path[part,fill=p3] (0,1/3)--(2/3,1/3)--(1/2,1/2)--(0,5/9)--cycle;
+ \path[part,fill=p4] (0,5/9)--(1/2,1/2)--(1/3,2/3)--(0,2/3)--cycle;
+ \path[part,fill=p5] (0,2/3)--(1/3,2/3)--(0,1)--cycle;
+ \node[num] at (.13,.043) {1};
+ \node[num] at (.27,.22) {2};
+ \node[num] at (.22,.428) {3};
+ \node[num] at (.16,.595) {4};
+ \node[num] at (.09,.775) {5};
+ \node[lbl,above] at (0,1) {$(0,1)$};
+ \node[lbl,below] at (0,0) {$(0,0)$};
+ \node[lbl,below] at (1,0) {$(1,0)$};
+\end{scope}
+\begin{scope}[shift={(1.7,0)}]
+ \path[part,fill=p1] (2,0)--(3,0)--(2,1/9)--cycle;
+ \path[part,fill=p2] (0,1/3)--(1/3,0)--(1,0)--(1,2/9)--cycle;
+ \path[part,fill=p3] (1,0)--(5/3,0)--(3/2,1/6)--(1,2/9)--cycle;
+ \path[part,fill=p4] (2,1/9)--(3/2,1/6)--(5/3,0)--(2,0)--cycle;
+ \path[part,fill=p5] (0,0)--(1/3,0)--(0,1/3)--cycle;
+ \node[num] at (2.14,.044) {1};
+ \node[num] at (.56,.113) {2};
+ \node[num] at (1.20,.090) {3};
+ \node[num] at (1.81,.065) {4};
+ \node[num] at (.08,.117) {5};
+ \node[lbl,above] at (0,1/3) {$(0,1/3)$};
+ \node[lbl,below] at (0,0) {$(0,0)$};
+ \node[lbl,below] at (3,0) {$(3,0)$};
+\end{scope}
+\end{tikzpicture}
+
+\small\textbf{Figure 1.} The five numbered pieces in the source (left) and target (right), in $(x,v)$ coordinates.
+\end{center}
+
+\newpage
+\section{Five pieces suffice}
+The table specifies the pieces by their vertices in cyclic order in the source. Each map is a translation or a half-turn. Both operations remain Euclidean isometries in the physical coordinates because the linear parts are $I$ or $-I$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.55}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}cll@{}}
+\hline
+Piece & Source vertices in $(x,v)$ & Image of $(x,v)$\\
+\hline
+1 & $(0,0),(1,0),(0,\tfrac19)$ & $(x+2,v)$\\
+2 & $(1,0),(\tfrac23,\tfrac13),(0,\tfrac13),(0,\tfrac19)$ & $(1-x,\tfrac13-v)$\\
+3 & $(\tfrac23,\tfrac13),(\tfrac12,\tfrac12),(0,\tfrac59),(0,\tfrac13)$ & $(x+1,v-\tfrac13)$\\
+4 & $(\tfrac12,\tfrac12),(\tfrac13,\tfrac23),(0,\tfrac23),(0,\tfrac59)$ & $(2-x,\tfrac23-v)$\\
+5 & $(\tfrac13,\tfrac23),(0,1),(0,\tfrac23)$ & $(x,v-\tfrac23)$\\
+\hline
+\end{tabular}
+\end{center}
+
+To see why the pieces tile both triangles, extend $S$ to the unit square in $(x,v)$ coordinates. For $i=0,1,2$ translate the strip $i/3\le v\le(i+1)/3$ by $(2-i,-i/3)$. The images tile the rectangle $[0,3]\times[0,1/3]$. The translations send points interchanged by a half-turn about the square's center to points interchanged by a half-turn about the new rectangle's center. This holds off the strip boundaries, since the partner of strip $i$ is strip $2-i$.
+
+The source and its centrally opposite triangle divide the square into halves. Consequently, the image of $S$ under the strip translations contains exactly one point of each centrally opposite pair in the new rectangle, except on cut boundaries. Turn the portions above the target diagonal $x+9v=3$ onto the lower half. The new images tile $T$ with disjoint interiors. Taking closures supplies all boundaries. The pullback of the target diagonal into strip $i$ is $x+9v=1+4i$. It divides each of the first two source strips into two pieces and touches the last strip in a single vertex. This gives the five rows of the table.
+
+\section{Where four target pieces would have to start}
+Suppose a dissection used at most four pieces. Subdividing a piece if necessary would give exactly four. Let $P_i\subset S$ and $Q_i=g_i(P_i)\subset T$ be the corresponding pieces and their images under isometries $g_i$. Order them by the minimum horizontal coordinate $\ell_i$ of $Q_i$, so $\ell_1\le\cdots\le\ell_4$.
+
+The source diameter is $D=\sqrt{1+h^2}<1.001$. Thus $Q_i$ projects onto an interval, or a subset of an interval, of length at most $D$. Some piece reaches the rightmost point $x=3$, so $\ell_4\ge 3-D$. If $\ell_3<3-2D$, the projections of the first three pieces would all end strictly before $3-D$, leaving a gap before the fourth. We have proved
+\[
+                  \ell_3>0.998,\qquad \ell_4>1.999.                 \tag{1}
+\]
+
+\newpage
+\section{Two source strips rule out four pieces}
+Write $S_t=S\cap\{0\le x\le t\}$. Its area is $h(t-t^2/2)$ and its diameter is at most $\sqrt{t^2+h^2}$, the diagonal of a bounding rectangle. At horizontal coordinate $x$ the target has height $h(3-x)/9$. These facts allow us to track where each portion $P_i\cap S_t$ can go.
+
+\medskip\noindent\textbf{The narrow strip.}
+Take $s=0.02$. Its area is $0.0198h$, and its diameter is less than $0.02004$. Let $m_i$ be the minimum horizontal coordinate in $g_i(P_i\cap S_s)$, setting $m_i=3$ for an empty intersection. Then $m_i\ge\ell_i$. The image of this portion fits in a rectangle of width $0.02004$ and height $h(3-m_i)/9$. Summing over all four portions gives
+\[
+  0.0198h\le\frac{0.02004h}{9}\left(12-\sum_{i=1}^4 m_i\right),
+  \qquad \sum_{i=1}^4m_i\le 12-\frac{9\cdot0.0198}{0.02004}<3.11.
+\]
+By (1), $m_1+m_2<3.11-0.998-1.999=0.113$. Both terms are nonnegative. Each of $Q_1,Q_2$ therefore contains an image of a point of $S_s$ with $x<0.12$ in the target.
+
+\medskip\noindent\textbf{The wider strip.}
+Now take $b=1/4$. Its area is $7h/32$, and its diameter is less than $0.251$. Because $S_s\subset S_b$, the images of $P_i\cap S_b$ for $i=1,2$ lie within horizontal distance $0.251$ of the points just found. Both images are consequently contained in $T\cap\{0\le x<0.371\}$. Their interiors are disjoint, so their \emph{combined} area is at most $0.371h/3$, using the maximum height of $T$.
+
+The images for $i=3,4$ each have width at most $0.251$. Their heights are at most $2.002h/9$ and $1.001h/9$, respectively, by (1). Adding all four upper bounds for the reassembled strip gives
+\[
+ \frac{\area(S_b)}{h}\le\frac{0.371}{3}+
+                 \frac{0.251(2.002+1.001)}9
+        <0.208<\frac7{32}.
+\]
+This contradicts the area of $S_b$. The argument allows arbitrary isometries of the pieces. With the explicit dissection in Section~2, it proves the theorem.\hfill$\square$
+
+\begin{center}
+\begin{tikzpicture}[x=3.65cm,y=1.15cm]
+ \path[part,fill=gray!8] (0,0)--(1,0)--(0,1)--cycle;
+ \path[part,fill=p2] (0,0)--(.25,0)--(.25,.75)--(0,1)--cycle;
+ \path[part,fill=p1] (0,0)--(.02,0)--(.02,.98)--(0,1)--cycle;
+ \draw[ink,thin] (.01,.92)--(-.07,1.27);
+ \node[lbl,above] at (-.07,1.27) {$S_s$};
+ \node[lbl] at (.14,.37) {$S_b$};
+ \node[lbl,below] at (.25,0) {$1/4$};
+\end{tikzpicture}\hspace{1cm}
+\begin{tikzpicture}[x=2.1cm,y=3.45cm]
+ \path[part,fill=gray!8] (0,0)--(3,0)--(0,1/3)--cycle;
+ \path[part,fill=p2] (0,0)--(.371,0)--(.371,{(3-.371)/9})--(0,1/3)--cycle;
+ \draw[ink,densely dashed] (.998,0)--(.998,{(3-.998)/9});
+ \draw[ink,densely dashed] (1.999,0)--(1.999,{(3-1.999)/9});
+ \node[lbl,below] at (.371,0) {$0.371$};
+ \node[lbl,above] at (.998,{(3-.998)/9}) {$0.998$};
+ \node[lbl,above] at (1.999,{(3-1.999)/9}) {$1.999$};
+\end{tikzpicture}
+
+\small\textbf{Figure 2.} The nested source strips (left). On the right, pieces 1 and 2 in the lower-bound ordering must place their portions of $S_b$ in the shaded region. Pieces 3 and 4 start beyond the first and second dashed lines, respectively. The two panels use different drawing scales.
+\end{center}
+The diameter estimates remain valid for every $0<h\le1/1000$, and the areas in the strip comparison scale with $h$. Thus all these pairs also have minimum five. The question for every prescribed $n\ge6$ is not determined here.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{MO} Nandakumar R., \emph{On dissecting a triangle into another triangle}, MathOverflow, 19 January 2020. See also Gerhard Paseman's comments of 20 January 2020. \href{https://mathoverflow.net/questions/350735/on-dissecting-a-triangle-into-another-triangle}{Original discussion}.
+\bibitem{three} Y. Saito, \emph{Every triangle has a partner at dissection distance three}, research note, 2026. \href{https://github.com/retortpasta/triangle-dissection-distance}{Paper and coordinates}.
+\bibitem{four} Y. Saito, \emph{Two triangles at dissection distance four}, research note, 2026. \href{https://github.com/retortpasta/four-piece-triangle-dissection}{Paper and coordinates}.
+\end{thebibliography}
+\end{document}
